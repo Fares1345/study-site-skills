@@ -6,7 +6,7 @@ Write it in the question's `pic`:
 
 ```json
 "pic": {
-  "t": ["Count the bits, then the addresses", "عد البتات، ثم العناوين"],
+  "t": ["Count the bits, then the addresses"],
   "b": [{"k": "tab", "h": [["step"], ["result"]], "r": [[["host bits"], ["6"]], [["2^6 - 2"], ["62"]]]}],
   "a": [0, "62"]
 }
@@ -50,7 +50,7 @@ Put `"trace": true` on a question with `code`. build.py runs it in real Python a
 A run without a `pic` draws one from what really happened. That is good for loops, conditions and lists. Write your own when the point of the question is something else, and connect it to the run:
 
 ```json
-"pic": {"l": 1, "t": ["`b = a` makes no copy", "`b = a` ما تنسخ"],
+"pic": {"l": 1, "t": ["`b = a` makes no copy"],
   "b": [{"k": "mem", "r": [[["a", "b"], "[1, 2, 3]", "one list, two names"], [["c"], "[1, 2, 3, 4]", "a new list"]], "at": [[2, 0, 1], [3, 0, 1]]}],
   "a": [1, "[1, 2, 3] 4"]}
 ```

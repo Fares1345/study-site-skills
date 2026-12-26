@@ -35,7 +35,7 @@ The idea lives on the first page and in small touches. On question pages everyth
 - Touch targets at least 44px. Nothing may scroll sideways at 390px.
 - Arabic runs right to left; code, formulas and English terms inside it stay left to right.
 - Motion explains or confirms. It lasts under half a second, never loops beside text, and never moves something the student is about to press.
-- Short labels: "التدريب", not "ابدأ رحلتك التعليمية الآن". No emoji as icons, no invented numbers or testimonials.
+- Short labels: "Practice", not "Start your learning journey now". No emoji as icons, no invented numbers or testimonials.
 - Space between things says what belongs together. Look for a button touching the card above it, or a last filter alone in its row.
 
 ## Fonts

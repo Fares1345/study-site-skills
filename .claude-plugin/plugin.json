@@ -1,6 +1,6 @@
 {
   "name": "study-site",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn your course slides and past papers into a polished study website: explained questions, visual step-by-step explanations, code tracing, flashcards, mock exams and an admin panel.",
   "author": { "name": "Fares1345", "url": "https://github.com/Fares1345" },
   "repository": "https://github.com/Fares1345/study-site-skills",

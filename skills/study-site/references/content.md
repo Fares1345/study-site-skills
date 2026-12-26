@@ -4,20 +4,20 @@ Contents: course.json · content.json · texts · questions · summaries · flas
 
 Two files hold the whole course. `assets/example` has a small complete course to copy from.
 
-**Texts.** Any text can be a string, or `["English", "شرح بالعربي"]`. The second part appears smaller under the first. Use it to explain, not to translate word for word. Inside a text, `` `code` `` and `**bold**` work.
+**Texts.** Any text can be a string, or `["English", "Arabic explanation"]`. The second part is written in Arabic, right to left, and appears smaller under the first. The examples below use one language; add the second part when the students read Arabic. Use it to explain, not to translate word for word. Inside a text, `` `code` `` and `**bold**` work.
 
 ## app/data/course.json
 
 ```json
 {
-  "id": "net101", "code": "NET101", "title": ["Computer Networks", "شبكات الحاسب"],
-  "lang": "en", "exam": "الفاينل", "python": false,
-  "units": [{"n": 1, "title": ["Layers", "الطبقات"]}, {"n": 2, "title": ["IP addresses", "عناوين IP"]}],
+  "id": "net101", "code": "NET101", "title": "Computer Networks",
+  "lang": "en", "exam": "Final", "python": false,
+  "units": [{"n": 1, "title": "Layers"}, {"n": 2, "title": "IP addresses"}],
   "focus": [9, 10, 11, 12],
   "demo": "n4",
   "mock": {"n": 40, "min": 60},
-  "papers": [{"id": "f241", "kind": "final", "title": ["Final 241"], "tag": "فاينل", "pdf": "final-241.pdf", "note": "", "tasks": []}],
-  "folds": [{"id": "late", "title": "كتابة الكود بعد الميد", "what": "أسئلة ما تجي في الفاينل"}],
+  "papers": [{"id": "f241", "kind": "final", "title": "Final 241", "tag": "Final", "pdf": "final-241.pdf", "note": "", "tasks": []}],
+  "folds": [{"id": "late", "title": "Code writing after the midterm", "what": "Questions that will not come in the final"}],
   "scene": [["port 443", "HTTPS"], ["2^6 - 2", "62"]]
 }
 ```
@@ -26,6 +26,7 @@ Two files hold the whole course. `assets/example` has a small complete course to
 | --- | --- |
 | `id` | names the saved progress in the browser. Never change it after sharing |
 | `lang` | language of buttons around the questions: `en` or `ar` |
+| `exam` | name of the exam on the first page. That page is in Arabic, so write it in Arabic there |
 | `python` | turns on "run your code" and "write the code" |
 | `units[].n` | the real lecture number. Gaps are fine. `pages` is filled in by build.py |
 | `slides` | `false` keeps the slide images out of the site |
@@ -49,8 +50,8 @@ Two files hold the whole course. `assets/example` has a small complete course to
 {"id": "n4", "lec": 2, "kind": "mcq", "level": "medium",
  "q": "How many usable hosts are there in `192.168.1.0/26`?",
  "opts": ["64", "26", "30", "62"], "right": 3,
- "why": ["32 - 26 = 6 host bits. 2^6 - 2 = **62**.", "يبقى 6 بتات للأجهزة، 64 ناقص 2."],
- "wrong": {"0": ["64 counts the network and broadcast addresses.", "حاسب معها الشبكة والبث."], "1": "…", "2": "…"},
+ "why": "32 - 26 = 6 host bits. 2^6 - 2 = **62**.",
+ "wrong": {"0": "64 counts the network and broadcast addresses.", "1": "…", "2": "…"},
  "from": {"page": 2, "quote": "Usable hosts = 2^h - 2."},
  "pic": {"t": ["Count the bits, then the addresses"], "b": []}}
 ```
@@ -81,7 +82,7 @@ Two files hold the whole course. `assets/example` has a small complete course to
 
 ### Flashcards
 
-`{"id": "c3", "lec": 2, "q": …, "a": …}`. For an answer that is a list, add `"list": true` and make `a` a list of texts, each one written as `["text"]` or `["text", "عربي"]`. Cards are for things that must be remembered: definitions, orders, formulas, lists. Things that must be understood are questions.
+`{"id": "c3", "lec": 2, "q": …, "a": …}`. For an answer that is a list, add `"list": true` and make `a` a list of texts, each one written as `["text"]` or `["text", "Arabic explanation"]`. Cards are for things that must be remembered: definitions, orders, formulas, lists. Things that must be understood are questions.
 
 ### Writing tasks (Python)
 
