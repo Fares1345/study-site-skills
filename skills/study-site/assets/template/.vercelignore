@@ -1,0 +1,9 @@
+/*
+!/app
+!/api
+!/server
+!/package.json
+!/package-lock.json
+!/vercel.json
+server/dev.mjs
+server/stats.test.mjs

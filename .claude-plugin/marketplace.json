@@ -1,0 +1,6 @@
+{
+  "name": "study-site-skills",
+  "description": "Skills for building study websites from course material",
+  "owner": { "name": "Fares1345", "url": "https://github.com/Fares1345" },
+  "plugins": [{ "name": "study-site", "source": "./", "description": "Build a study website for any course from its slides and past papers" }]
+}

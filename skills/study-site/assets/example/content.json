@@ -1,0 +1,780 @@
+{
+ "lectures": {
+  "1": {
+   "cards": [
+    {
+     "t": [
+      "Why layers",
+      "ليش طبقات"
+     ],
+     "b": [
+      "Each layer solves one problem. You can change one without touching the others.",
+      "كل طبقة تحل مشكلة وحدة، وتقدر تغيّرها بدون ما تلمس الباقي."
+     ],
+     "page": 1
+    },
+    {
+     "t": [
+      "The four layers",
+      "الطبقات الأربع"
+     ],
+     "b": [
+      "Application, Transport, Internet, Link. Read it from the user down to the cable.",
+      "اقرأها من المستخدم نازل إلى السلك."
+     ],
+     "page": 2
+    },
+    {
+     "t": [
+      "Encapsulation",
+      "التغليف"
+     ],
+     "b": [
+      "Going down, each layer adds a header: segment, then packet, then frame.",
+      "وأنت نازل، كل طبقة تضيف رأس: segment ثم packet ثم frame."
+     ],
+     "page": 3
+    }
+   ],
+   "traps": [
+    [
+     "The receiver goes in the opposite order: frame first.",
+     "المستقبِل يمشي بالعكس: الـ frame أول."
+    ]
+   ]
+  },
+  "2": {
+   "cards": [
+    {
+     "t": [
+      "Network bits and host bits",
+      "بتات الشبكة وبتات الأجهزة"
+     ],
+     "b": [
+      "An address has 32 bits. `/26` means 26 name the network and 6 name the host.",
+      "العنوان 32 بت، و`/26` يعني 26 للشبكة و6 للجهاز."
+     ],
+     "page": 1
+    },
+    {
+     "t": [
+      "Usable hosts",
+      "الأجهزة المتاحة"
+     ],
+     "b": [
+      "`2^h - 2`, where h is the number of host bits.",
+      "h هي بتات الأجهزة."
+     ],
+     "page": 2
+    },
+    {
+     "t": [
+      "Private and public",
+      "خاص وعام"
+     ],
+     "b": [
+      "Private addresses stay inside. NAT gives them one public address outside.",
+      "الخاص يبقى داخل، وNAT يعطيهم عنوان عام واحد برا."
+     ],
+     "page": 3
+    }
+   ],
+   "traps": [
+    [
+     "Do not forget the `- 2`: network and broadcast.",
+     "لا تنسى تنقّص 2: الشبكة والبث."
+    ],
+    [
+     "172.32 and above is public.",
+     "من 172.32 وفوق عام."
+    ]
+   ]
+  },
+  "3": {
+   "cards": [
+    {
+     "t": [
+      "TCP or UDP",
+      "TCP أو UDP"
+     ],
+     "b": [
+      "TCP makes sure everything arrives. UDP sends and moves on.",
+      "TCP يتأكد إن كل شيء وصل، وUDP يرسل ويمشي."
+     ],
+     "page": 1
+    },
+    {
+     "t": [
+      "Three steps to connect",
+      "ثلاث خطوات للاتصال"
+     ],
+     "b": [
+      "SYN, SYN-ACK, ACK. The client starts and the client ends.",
+      "العميل يبدأ والعميل يختم."
+     ],
+     "page": 2
+    }
+   ],
+   "traps": [
+    [
+     "Smaller delay does not mean reliable.",
+     "أسرع ما يعني مضمون."
+    ]
+   ]
+  }
+ },
+ "questions": [
+  {
+   "id": "n1",
+   "lec": 1,
+   "kind": "mcq",
+   "level": "easy",
+   "q": "Which layer delivers data to the right program on a device?",
+   "opts": [
+    "Internet",
+    "Transport",
+    "Link",
+    "Application"
+   ],
+   "right": 1,
+   "why": [
+    "The transport layer uses port numbers to reach the right program.",
+    "طبقة النقل تستخدم أرقام المنافذ عشان توصل للبرنامج الصحيح."
+   ],
+   "wrong": {
+    "0": [
+     "The internet layer reaches the right device, not the program.",
+     "هذي توصلك للجهاز، مو للبرنامج."
+    ],
+    "2": [
+     "The link layer only reaches the next device on the same network.",
+     "هذي توصل للجهاز اللي جنبك في نفس الشبكة بس."
+    ],
+    "3": [
+     "This is the program itself. It does not do the delivery.",
+     "هذا البرنامج نفسه، مو اللي يوصّل له."
+    ]
+   },
+   "from": {
+    "page": 2,
+    "quote": "Transport: delivers data to the right program using ports."
+   },
+   "pic": {
+    "t": [
+     "Three questions, three layers",
+     "ثلاث أسئلة، ثلاث طبقات"
+    ],
+    "b": [
+     {
+      "k": "flow",
+      "n": [
+       [
+        "",
+        "Link: which neighbour?",
+        "أي جهاز جنبي؟"
+       ],
+       [
+        "",
+        "Internet: which device?",
+        "أي جهاز في العالم؟"
+       ],
+       [
+        "yes",
+        "Transport: which program?",
+        "أي برنامج؟"
+       ]
+      ]
+     }
+    ],
+    "a": [
+     0,
+     "Transport"
+    ]
+   }
+  },
+  {
+   "id": "n2",
+   "lec": 1,
+   "kind": "mcq",
+   "level": "medium",
+   "q": "A sender builds a message for the network. In which order are the units made?",
+   "opts": [
+    "Frame, packet, segment",
+    "Packet, segment, frame",
+    "Segment, packet, frame",
+    "Segment, frame, packet"
+   ],
+   "right": 2,
+   "why": [
+    "Data goes down: transport makes the segment, internet the packet, link the frame.",
+    "البيانات تنزل: النقل يسوي segment، ثم packet، ثم frame."
+   ],
+   "wrong": {
+    "0": [
+     "This is the order at the receiver, going up.",
+     "هذا ترتيب المستقبِل وهو طالع."
+    ],
+    "1": [
+     "The segment is made before the packet, because transport is above internet.",
+     "الـ segment قبل الـ packet لأن النقل فوق."
+    ],
+    "3": [
+     "The frame is always the last one, because link is the lowest layer.",
+     "الـ frame دايم الأخير لأنه أسفل طبقة."
+    ]
+   },
+   "from": {
+    "page": 3,
+    "quote": "The transport unit is a segment, the internet unit is a packet, the link unit is a frame."
+   },
+   "pic": {
+    "t": [
+     "Each layer wraps what it got from above",
+     "كل طبقة تغلّف اللي جاها من فوق"
+    ],
+    "b": [
+     {
+      "k": "ana",
+      "p": [
+       [
+        "TCP | data",
+        "segment",
+        "طبقة النقل"
+       ],
+       [
+        "IP | TCP | data",
+        "packet",
+        "طبقة الإنترنت"
+       ],
+       [
+        "ETH | IP | TCP | data",
+        "frame",
+        "طبقة الربط"
+       ]
+      ]
+     }
+    ],
+    "a": [
+     0,
+     "Segment, packet, frame"
+    ]
+   }
+  },
+  {
+   "id": "n3",
+   "lec": 1,
+   "kind": "tf",
+   "level": "easy",
+   "q": "The receiver removes the headers in the same order the sender added them.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "right": 1,
+   "why": [
+    "The last header added is the first one removed.",
+    "آخر رأس انضاف هو أول واحد ينشال."
+   ],
+   "from": {
+    "page": 3,
+    "quote": "The receiver removes the headers in the opposite order."
+   }
+  },
+  {
+   "id": "n4",
+   "lec": 2,
+   "kind": "mcq",
+   "level": "medium",
+   "q": "How many usable hosts are there in `192.168.1.0/26`?",
+   "opts": [
+    "64",
+    "26",
+    "30",
+    "62"
+   ],
+   "right": 3,
+   "why": [
+    "32 - 26 = 6 host bits. 2^6 = 64 addresses, minus 2 = **62**.",
+    "يبقى 6 بتات للأجهزة، 64 عنوان، ناقص 2."
+   ],
+   "wrong": {
+    "0": [
+     "64 counts the network and broadcast addresses, which no host can use.",
+     "64 حاسب معها عنوان الشبكة والبث، وما يستخدمها جهاز."
+    ],
+    "1": [
+     "26 is the number of network bits.",
+     "26 عدد بتات الشبكة."
+    ],
+    "2": [
+     "30 is the answer for /27, which has 5 host bits.",
+     "30 جواب /27 اللي فيها 5 بتات."
+    ]
+   },
+   "from": {
+    "page": 2,
+    "quote": "Usable hosts = 2^h - 2."
+   },
+   "pic": {
+    "t": [
+     "Count the bits, then the addresses",
+     "عد البتات، ثم العناوين"
+    ],
+    "b": [
+     {
+      "k": "tab",
+      "h": [
+       [
+        "step",
+        "الخطوة"
+       ],
+       [
+        "work",
+        "الحساب"
+       ],
+       [
+        "result",
+        "الناتج"
+       ]
+      ],
+      "r": [
+       [
+        [
+         "host bits",
+         "بتات الأجهزة"
+        ],
+        [
+         "32 - 26"
+        ],
+        [
+         "6"
+        ]
+       ],
+       [
+        [
+         "all addresses",
+         "كل العناوين"
+        ],
+        [
+         "2^6"
+        ],
+        [
+         "64"
+        ]
+       ],
+       [
+        [
+         "take away network and broadcast",
+         "شيل الشبكة والبث"
+        ],
+        [
+         "64 - 2"
+        ],
+        [
+         "62"
+        ]
+       ]
+      ]
+     }
+    ],
+    "a": [
+     0,
+     "62"
+    ]
+   }
+  },
+  {
+   "id": "n5",
+   "lec": 2,
+   "kind": "mcq",
+   "level": "easy",
+   "q": "Which of these is a private address?",
+   "opts": [
+    "10.20.30.40",
+    "8.8.8.8",
+    "172.40.1.1",
+    "192.169.0.5"
+   ],
+   "right": 0,
+   "why": [
+    "Everything in 10.0.0.0/8 is private.",
+    "كل اللي يبدأ بـ 10 خاص."
+   ],
+   "wrong": {
+    "1": [
+     "8.8.8.8 is outside all three private ranges.",
+     "برا النطاقات الثلاثة."
+    ],
+    "2": [
+     "172.16.0.0/12 stops at 172.31, so 172.40 is public.",
+     "النطاق يوقف عند 172.31."
+    ],
+    "3": [
+     "The private range is 192.168, not 192.169.",
+     "الخاص 192.168 مو 192.169."
+    ]
+   },
+   "from": {
+    "page": 3,
+    "quote": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are private."
+   },
+   "pic": {
+    "t": [
+     "Compare each one with the three ranges",
+     "قارن كل واحد بالنطاقات الثلاثة"
+    ],
+    "b": [
+     {
+      "k": "path",
+      "r": [
+       [
+        "y",
+        "10.20.30.40",
+        "inside 10.0.0.0/8",
+        "داخل"
+       ],
+       [
+        "x",
+        "8.8.8.8",
+        "in no range",
+        "برا"
+       ],
+       [
+        "x",
+        "172.40.1.1",
+        "the range ends at 172.31",
+        "عدّى الحد"
+       ],
+       [
+        "x",
+        "192.169.0.5",
+        "169, not 168",
+        "169 مو 168"
+       ]
+      ]
+     }
+    ],
+    "a": [
+     0,
+     "10.20.30.40"
+    ]
+   }
+  },
+  {
+   "id": "n6",
+   "lec": 2,
+   "kind": "open",
+   "level": "medium",
+   "q": "Why can many devices at home use the internet with one public address?",
+   "answer": [
+    "NAT: the router replaces the private address with its public one, and remembers which device asked.",
+    "بسبب NAT: الراوتر يبدّل العنوان الخاص بالعام، ويتذكر مين اللي طلب."
+   ],
+   "why": [
+    "Private addresses are not routed on the internet, so they must be translated.",
+    "العناوين الخاصة ما تمشي في الإنترنت، فلازم تتبدّل."
+   ],
+   "from": {
+    "page": 3,
+    "quote": "NAT lets many private hosts share one public address."
+   }
+  },
+  {
+   "id": "n7",
+   "lec": 3,
+   "kind": "mcq",
+   "level": "easy",
+   "q": "What does the server send in step 2 of opening a TCP connection?",
+   "opts": [
+    "SYN",
+    "ACK",
+    "FIN",
+    "SYN-ACK"
+   ],
+   "right": 3,
+   "why": [
+    "The server accepts the client's SYN and sends its own in one message.",
+    "السيرفر يوافق على SYN ويرسل حقته في نفس الرسالة."
+   ],
+   "wrong": {
+    "0": [
+     "SYN alone is step 1, from the client.",
+     "هذي الخطوة 1 من العميل."
+    ],
+    "1": [
+     "ACK alone is step 3, from the client.",
+     "هذي الخطوة 3 من العميل."
+    ],
+    "2": [
+     "FIN closes a connection.",
+     "FIN تقفل الاتصال."
+    ]
+   },
+   "from": {
+    "page": 2,
+    "quote": "Step 2: the server answers with SYN-ACK."
+   },
+   "pic": {
+    "t": [
+     "Three messages open the connection",
+     "ثلاث رسائل تفتح الاتصال"
+    ],
+    "b": [
+     {
+      "k": "time",
+      "r": [
+       [
+        "client",
+        [
+         [
+          "SYN",
+          0,
+          2,
+          "yes"
+         ],
+         [
+          "ACK",
+          4,
+          2,
+          "yes"
+         ]
+        ]
+       ],
+       [
+        "server",
+        [
+         [
+          "SYN-ACK",
+          2,
+          2,
+          "old"
+         ]
+        ]
+       ]
+      ]
+     }
+    ],
+    "a": [
+     0,
+     "SYN-ACK"
+    ]
+   }
+  },
+  {
+   "id": "n8",
+   "lec": 3,
+   "kind": "mcq",
+   "level": "medium",
+   "q": "A live voice call loses a packet. Why is UDP still a good choice?",
+   "opts": [
+    "It sends the packet again faster",
+    "Audio that arrives late is useless",
+    "It opens a connection first",
+    "It has a bigger header"
+   ],
+   "right": 1,
+   "why": [
+    "Resending would bring old sound after its moment has passed.",
+    "لو رجع يرسلها بيوصل صوت قديم فات وقته."
+   ],
+   "wrong": {
+    "0": [
+     "UDP does not resend at all.",
+     "UDP ما يعيد الإرسال أصلًا."
+    ],
+    "2": [
+     "That is TCP.",
+     "هذا TCP."
+    ],
+    "3": [
+     "Its header is smaller, not bigger.",
+     "رأسه أصغر مو أكبر."
+    ]
+   },
+   "from": {
+    "page": 3,
+    "quote": "Use UDP when late data is useless, such as live voice."
+   },
+   "pic": {
+    "t": [
+     "What matters more: every byte, or time?",
+     "وش الأهم: كل بايت، أو الوقت؟"
+    ],
+    "b": [
+     {
+      "k": "vs",
+      "c": [
+       [
+        "",
+        [
+         "TCP"
+        ],
+        [
+         [
+          "resends what was lost",
+          "يعيد اللي ضاع"
+         ],
+         [
+          "files, web pages",
+          "ملفات وصفحات"
+         ]
+        ]
+       ],
+       [
+        "yes",
+        [
+         "UDP"
+        ],
+        [
+         [
+          "keeps going",
+          "يكمّل"
+         ],
+         [
+          "live voice",
+          "صوت مباشر"
+         ]
+        ]
+       ]
+      ]
+     }
+    ],
+    "a": [
+     0,
+     "Late audio is useless"
+    ]
+   }
+  },
+  {
+   "id": "n9",
+   "lec": 1,
+   "kind": "mcq",
+   "level": "easy",
+   "exam": "sample",
+   "no": "Q1",
+   "q": "Which layer moves packets between networks?",
+   "opts": [
+    "Application",
+    "Internet",
+    "Transport",
+    "Link"
+   ],
+   "right": 1,
+   "why": [
+    "The internet layer uses IP addresses to move packets from network to network.",
+    "طبقة الإنترنت تستخدم عناوين IP."
+   ],
+   "wrong": {
+    "0": [
+     "It is the program the user sees.",
+     "هذي البرنامج اللي يشوفه المستخدم."
+    ],
+    "2": [
+     "It picks the program, after the packet has arrived.",
+     "هذي تختار البرنامج بعد ما توصل."
+    ],
+    "3": [
+     "It works inside one network only.",
+     "هذي داخل شبكة وحدة بس."
+    ]
+   },
+   "from": {
+    "page": 2,
+    "quote": "Internet: moves packets between networks using IP addresses."
+   }
+  },
+  {
+   "id": "n10",
+   "lec": 3,
+   "kind": "tf",
+   "level": "easy",
+   "exam": "sample",
+   "no": "Q2",
+   "q": "UDP resends lost data.",
+   "opts": [
+    "True",
+    "False"
+   ],
+   "right": 1,
+   "why": [
+    "UDP sends without a connection and never checks what arrived.",
+    "UDP يرسل وما يتأكد من الوصول."
+   ],
+   "from": {
+    "page": 1,
+    "quote": "UDP sends without a connection and does not resend lost data."
+   }
+  }
+ ],
+ "tasks": [],
+ "demos": [],
+ "cards": [
+  {
+   "id": "c1",
+   "lec": 1,
+   "q": [
+    "What are the four layers, from the top?",
+    "وش الطبقات الأربع من فوق؟"
+   ],
+   "a": [
+    "Application, Transport, Internet, Link",
+    "التطبيق، النقل، الإنترنت، الربط"
+   ]
+  },
+  {
+   "id": "c2",
+   "lec": 1,
+   "q": [
+    "What is the unit of each layer?",
+    "وش وحدة كل طبقة؟"
+   ],
+   "list": true,
+   "a": [
+    [
+     "Transport: segment"
+    ],
+    [
+     "Internet: packet"
+    ],
+    [
+     "Link: frame"
+    ]
+   ]
+  },
+  {
+   "id": "c3",
+   "lec": 2,
+   "q": [
+    "How do you count usable hosts?",
+    "كيف تحسب الأجهزة المتاحة؟"
+   ],
+   "a": [
+    "2^h - 2, where h = 32 - prefix",
+    "h تساوي 32 ناقص البادئة"
+   ]
+  },
+  {
+   "id": "c4",
+   "lec": 2,
+   "q": [
+    "What does NAT do?",
+    "وش يسوي NAT؟"
+   ],
+   "a": [
+    "Lets many private hosts share one public address",
+    "يخلي أجهزة خاصة كثيرة تستخدم عنوان عام واحد"
+   ]
+  },
+  {
+   "id": "c5",
+   "lec": 3,
+   "q": [
+    "Which three messages open a TCP connection?",
+    "وش الرسائل الثلاث اللي تفتح اتصال TCP؟"
+   ],
+   "a": [
+    "SYN, SYN-ACK, ACK"
+   ]
+  }
+ ]
+}

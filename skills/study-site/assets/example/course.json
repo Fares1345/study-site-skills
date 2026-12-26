@@ -1,0 +1,110 @@
+{
+ "id": "net101",
+ "code": "NET101",
+ "title": [
+  "Computer Networks",
+  "شبكات الحاسب"
+ ],
+ "lang": "en",
+ "exam": "الفاينل",
+ "python": false,
+ "demo": "n4",
+ "units": [
+  {
+   "n": 1,
+   "title": [
+    "Layers",
+    "الطبقات"
+   ]
+  },
+  {
+   "n": 2,
+   "title": [
+    "IP addresses",
+    "عناوين IP"
+   ]
+  },
+  {
+   "n": 3,
+   "title": [
+    "TCP and UDP",
+    "TCP و UDP"
+   ]
+  }
+ ],
+ "focus": [],
+ "mock": {
+  "n": 10,
+  "min": 10
+ },
+ "papers": [
+  {
+   "id": "sample",
+   "kind": "final",
+   "title": [
+    "Example final (made up)",
+    "فاينل مثال (غير حقيقي)"
+   ],
+   "tag": "مثال"
+  }
+ ],
+ "folds": [],
+ "scene": [
+  [
+   "ping 10.0.0.1",
+   "is that host reachable?"
+  ],
+  [
+   "SYN",
+   "client asks to connect"
+  ],
+  [
+   "SYN-ACK",
+   "server agrees"
+  ],
+  [
+   "ACK",
+   "connection is open"
+  ],
+  [
+   "192.168.1.0/26",
+   "62 usable hosts"
+  ],
+  [
+   "port 443",
+   "HTTPS"
+  ],
+  [
+   "port 53",
+   "DNS"
+  ],
+  [
+   "NAT",
+   "many hosts, one public address"
+  ],
+  [
+   "frame",
+   "link layer unit"
+  ],
+  [
+   "packet",
+   "internet layer unit"
+  ],
+  [
+   "segment",
+   "transport layer unit"
+  ],
+  [
+   "UDP",
+   "no connection, no resend"
+  ],
+  [
+   "TCP",
+   "every byte arrives"
+  ],
+  [
+   "2^6 - 2",
+   "62"
+  ]
+ ]
+}
