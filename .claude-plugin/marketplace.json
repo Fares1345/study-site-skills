@@ -1,6 +1,191 @@
 {
   "name": "study-site-skills",
   "description": "Skills for building study websites from course material",
-  "owner": { "name": "Fares1345", "url": "https://github.com/Fares1345" },
-  "plugins": [{ "name": "study-site", "source": "./", "description": "Build a study website for any course from its slides and past papers" }]
+  "owner": {
+    "name": "Fares1345",
+    "url": "https://github.com/Fares1345"
+  },
+  "plugins": [
+    {
+      "name": "study-site",
+      "source": "./",
+      "description": "Build a study website for any course from its slides and past papers"
+    },
+    {
+      "name": "awwwards",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/juliobsz/skills.git",
+        "path": "awwwards"
+      },
+      "description": "Build award-level websites from one line",
+      "homepage": "https://github.com/juliobsz/skills"
+    },
+    {
+      "name": "jury",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/juliobsz/skills.git",
+        "path": "jury"
+      },
+      "description": "Score and review a website without changing it",
+      "homepage": "https://github.com/juliobsz/skills"
+    },
+    {
+      "name": "frontend-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/anthropics/skills.git",
+        "path": "skills/frontend-design"
+      },
+      "description": "Distinctive visual design that avoids template looks",
+      "homepage": "https://github.com/anthropics/skills"
+    },
+    {
+      "name": "impeccable",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/pbakaus/impeccable.git",
+        "path": "plugin"
+      },
+      "description": "Design, critique, audit and polish an interface",
+      "homepage": "https://github.com/pbakaus/impeccable"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      },
+      "description": "UI and UX design knowledge",
+      "homepage": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/agent-skills.git",
+        "path": "skills/web-design-guidelines"
+      },
+      "description": "Review an interface against web design guidelines",
+      "homepage": "https://github.com/vercel-labs/agent-skills"
+    },
+    {
+      "name": "extract-design-system",
+      "source": {
+        "source": "github",
+        "repo": "arvindrk/extract-design-system"
+      },
+      "description": "Extract a design system from a website",
+      "homepage": "https://github.com/arvindrk/extract-design-system",
+      "strict": false,
+      "skills": [
+        "./skills/extract-design-system"
+      ]
+    },
+    {
+      "name": "motionsites-web-builder",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Motionsites-AI/claude-skill.git",
+        "path": "plugins/motionsites-web-builder"
+      },
+      "description": "Cinematic websites and landing pages from MotionSites designs",
+      "homepage": "https://github.com/Motionsites-AI/claude-skill"
+    },
+    {
+      "name": "gsap-skills",
+      "source": {
+        "source": "github",
+        "repo": "greensock/gsap-skills"
+      },
+      "description": "Official GSAP animation skills",
+      "homepage": "https://github.com/greensock/gsap-skills"
+    },
+    {
+      "name": "threejs-skills",
+      "source": {
+        "source": "github",
+        "repo": "CloudAI-X/threejs-skills"
+      },
+      "description": "Three.js basics for 3D scenes",
+      "homepage": "https://github.com/CloudAI-X/threejs-skills",
+      "strict": false,
+      "skills": [
+        "./skills"
+      ]
+    },
+    {
+      "name": "threejs-graphics",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills.git",
+        "path": "skills"
+      },
+      "description": "Advanced Three.js graphics: water, sky, terrain, light",
+      "homepage": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "humanizer",
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      },
+      "description": "Make AI-sounding text read naturally",
+      "homepage": "https://github.com/blader/humanizer"
+    },
+    {
+      "name": "graphify",
+      "source": {
+        "source": "github",
+        "repo": "Graphify-Labs/graphify"
+      },
+      "description": "Turn code or documents into a knowledge graph",
+      "homepage": "https://github.com/Graphify-Labs/graphify"
+    },
+    {
+      "name": "fp-check",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/fp-check"
+      },
+      "description": "Check whether a reported security bug is real",
+      "homepage": "https://github.com/trailofbits/skills"
+    },
+    {
+      "name": "sharp-edges",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/sharp-edges"
+      },
+      "description": "Find error-prone APIs and risky configuration",
+      "homepage": "https://github.com/trailofbits/skills"
+    },
+    {
+      "name": "supply-chain-risk-auditor",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/supply-chain-risk-auditor"
+      },
+      "description": "Audit the risk of dependencies",
+      "homepage": "https://github.com/trailofbits/skills"
+    },
+    {
+      "name": "variant-analysis",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/trailofbits/skills.git",
+        "path": "plugins/variant-analysis"
+      },
+      "description": "Find similar bugs across a codebase",
+      "homepage": "https://github.com/trailofbits/skills"
+    }
+  ]
 }

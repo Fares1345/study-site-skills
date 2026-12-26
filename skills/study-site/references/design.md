@@ -45,3 +45,12 @@ The template ships Alexandria (Arabic and Latin) and JetBrains Mono (code). Both
 ## Look before you say it is done
 
 Take screenshots of the first page, a lecture, an answered question, and the mock exam, on a phone and on a computer, in light and dark. Compare them with each other: same spacing, same sizes, same corners. Fix what you see. Then remove one decoration.
+
+## If other skills are installed
+
+None are required. When one of these is available, use it for its part and keep the rules above:
+
+- `frontend-design`: when choosing the subject's idea.
+- `impeccable` or `web-design-guidelines`: to review the finished pages. `jury` gives a score.
+- `gsap-*` or `threejs-*`: only if the first page's idea needs more than CSS and canvas. Keep question pages free of them.
+- `humanizer`: for long English text on the site. Never run it on past-paper questions or slide quotes, which must stay word for word.
